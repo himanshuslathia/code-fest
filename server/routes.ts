@@ -85,6 +85,10 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   
+  // Register authentication setup (session, passport, etc.)
+  const { setupAuth } = await import("./replit_integrations/auth/replitAuth");
+  await setupAuth(app);
+
   // Register authentication routes (this adds /api/login, /api/callback, /api/logout, /api/auth/user)
   registerAuthRoutes(app);
 

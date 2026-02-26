@@ -65,6 +65,16 @@ export async function setupAuth(app: Express) {
   app.use(getSession());
   app.use(passport.initialize());
   app.use(passport.session());
+  
+  // Patch req.isAuthenticated for express-session/passport compatibility if needed
+  app.use((req, res, next) => {
+    if (typeof req.isAuthenticated !== "function") {
+      (req as any).isAuthenticated = function() {
+        return !!(this as any).user;
+      };
+    }
+    next();
+  });
 
   const config = await getOidcConfig();
 
